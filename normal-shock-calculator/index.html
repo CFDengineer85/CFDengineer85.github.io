@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal Shock Calculator — Downstream Mach, Pressure and Temperature</title>
+<meta name="description" content="Free normal shock calculator: downstream Mach number, pressure, density, temperature and total pressure ratios across a normal shock from the upstream Mach number.">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/normal-shock-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Normal Shock Calculator — Downstream Mach, Pressure and Temperature">
+<meta property="og:description" content="Free normal shock calculator: downstream Mach number, pressure, density, temperature and total pressure ratios across a normal shock from the upstream Mach number.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/normal-shock-calculator/">
+<meta property="og:site_name" content="FlowBench">
+<meta name="theme-color" content="#0f6fb5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Normal Shock Calculator", "url": "https://YOUR-USERNAME.github.io/normal-shock-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "description": "Free normal shock calculator: downstream Mach number, pressure, density, temperature and total pressure ratios across a normal shock from the upstream Mach number.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6fb5"/><path d="M5 20c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M5 13c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#9fd0f5" stroke-width="2.2" stroke-linecap="round"/></svg><span>FlowBench</span></a>
+<nav><a href="/#calculators">All calculators</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › Aerodynamics &amp; compressible flow</div>
+<h1>Normal Shock Calculator</h1>
+<p class="lead">Rankine–Hugoniot relations across a normal shock wave in a calorically perfect gas.</p>
+<div class="layout">
+<div>
+<form id="calc-form" class="card calc" autocomplete="off" novalidate>
+<h2>Calculator</h2>
+<div class="row"><label for="M">Upstream Mach number M₁<span class="hint">must be greater than 1</span></label><input id="M" type="text" inputmode="decimal" value="2" autocomplete="off"><span class="unit-static"></span></div><div class="row"><label for="g">Heat capacity ratio γ</label><input id="g" type="text" inputmode="decimal" value="1.4" autocomplete="off"><span class="unit-static"></span></div>
+<div class="results"><h3>Results</h3><div class="res key"><span>Downstream Mach number M₂</span><span class="val" id="out-M2">—</span><span class="unit-static"></span></div><div class="res key"><span>Static pressure ratio p₂/p₁</span><span class="val" id="out-p">—</span><span class="unit-static"></span></div><div class="res"><span>Density ratio ρ₂/ρ₁</span><span class="val" id="out-rho">—</span><span class="unit-static"></span></div><div class="res"><span>Temperature ratio T₂/T₁</span><span class="val" id="out-T">—</span><span class="unit-static"></span></div><div class="res key"><span>Total pressure ratio p₀₂/p₀₁</span><span class="val" id="out-p0">—</span><span class="unit-static"></span></div></div>
+<div id="calc-error" class="error" role="alert"></div>
+<div id="calc-note" class="note"></div>
+</form>
+<article class="content">
+
+<h2>Equations</h2>
+<div class="eq">M₂<sup>2</sup> = [1 + (γ−1)/2 · M₁<sup>2</sup>] / [γ M₁<sup>2</sup> − (γ−1)/2]</div>
+<div class="eq">p₂/p₁ = 1 + 2γ/(γ+1) · (M₁<sup>2</sup> − 1) &nbsp;&nbsp;&nbsp; ρ₂/ρ₁ = (γ+1) M₁<sup>2</sup> / [(γ−1) M₁<sup>2</sup> + 2]</div>
+<div class="eq">T₂/T₁ = (p₂/p₁) / (ρ₂/ρ₁)</div>
+<div class="eq">p₀₂/p₀₁ = [ (γ+1)M₁<sup>2</sup> / ((γ−1)M₁<sup>2</sup> + 2) ]<sup>γ/(γ−1)</sup> · [ (γ+1) / (2γM₁<sup>2</sup> − (γ−1)) ]<sup>1/(γ−1)</sup></div>
+<p>The total temperature is unchanged across the shock (adiabatic), while the total pressure drops: this loss measures the entropy created by the shock.</p>
+<h2>Worked example</h2>
+<div class="example"><p>M₁ = 2 in air: M₂ = <b>0.5774</b>, p₂/p₁ = <b>4.5</b>, ρ₂/ρ₁ = 2.667, T₂/T₁ = 1.6875 and p₀₂/p₀₁ = <b>0.7209</b>: 28 % of the total pressure is lost.</p></div>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Why is the flow always subsonic behind a normal shock?</summary><p>The second law of thermodynamics only allows compression shocks, which slow a supersonic flow to subsonic speed. An expansion "shock" would decrease entropy.</p></details>
+<details><summary>How do I treat an oblique shock?</summary><p>Apply these relations to the normal component of the Mach number, M₁ sin β, where β is the shock angle.</p></details>
+</div>
+
+</article>
+</div>
+<aside>
+<div class="card"><h2>Related calculators</h2><ul><li><a href="/isentropic-flow-calculator/">Isentropic Flow Calculator</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li></ul></div>
+<div class="card"><h2>All calculators</h2><ul><li><a href="/y-plus-calculator/">y+ Calculator (First Cell Height)</a></li><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li><li><a href="/turbulence-inlet-calculator/">Turbulence Inlet Calculator (k, ε, ω)</a></li><li><a href="/cfl-time-step-calculator/">CFL Number &amp; Time Step Calculator</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li><li><a href="/isentropic-flow-calculator/">Isentropic Flow Calculator</a></li><li><a href="/rotor-hover-power-calculator/">Rotor Hover Power Calculator</a></li><li><a href="/boundary-layer-thickness-calculator/">Boundary Layer Thickness Calculator</a></li><li><a href="/pipe-pressure-drop-calculator/">Pipe Pressure Drop Calculator</a></li><li><a href="/air-properties-calculator/">Air Properties Calculator</a></li></ul></div>
+</aside>
+</div>
+<script>window.CALC={inputs:[{"id": "M", "units": [["", 1, 0]]}, {"id": "g", "units": [["", 1, 0]]}],outputs:[{"id": "M2"}, {"id": "p"}, {"id": "rho"}, {"id": "T"}, {"id": "p0"}],presets:[],compute:function(v){
+ var M=v.M,g=v.g;
+ if(!(g>1))return{error:"γ must be greater than 1."};
+ if(!(M>1))return{error:"A normal shock requires a supersonic upstream Mach number (M₁ > 1)."};
+ var M2=Math.sqrt((1+(g-1)/2*M*M)/(g*M*M-(g-1)/2)),pr=1+2*g/(g+1)*(M*M-1),rr=(g+1)*M*M/((g-1)*M*M+2);
+ var p0=Math.pow(rr,g/(g-1))*Math.pow((g+1)/(2*g*M*M-(g-1)),1/(g-1));
+ return{M2:M2,p:pr,rho:rr,T:pr/rr,p0:p0};}};</script>
+<script src="/assets/app.js" defer></script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="disclaimer">© 2026 FlowBench. Results are engineering estimates for preliminary design and teaching. Check them against your own references before relying on them.</div>
+<div><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/legal/">Legal notice</a></div>
+</div></footer>
+</body>
+</html>

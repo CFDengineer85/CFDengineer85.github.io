@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary Layer Thickness Calculator — Laminar and Turbulent Flat Plate</title>
+<meta name="description" content="Free boundary layer thickness calculator: laminar Blasius and turbulent flat-plate thickness, displacement and momentum thickness, and local skin friction.">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/boundary-layer-thickness-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boundary Layer Thickness Calculator — Laminar and Turbulent Flat Plate">
+<meta property="og:description" content="Free boundary layer thickness calculator: laminar Blasius and turbulent flat-plate thickness, displacement and momentum thickness, and local skin friction.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/boundary-layer-thickness-calculator/">
+<meta property="og:site_name" content="FlowBench">
+<meta name="theme-color" content="#0f6fb5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Boundary Layer Thickness Calculator", "url": "https://YOUR-USERNAME.github.io/boundary-layer-thickness-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "description": "Free boundary layer thickness calculator: laminar Blasius and turbulent flat-plate thickness, displacement and momentum thickness, and local skin friction.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6fb5"/><path d="M5 20c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M5 13c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#9fd0f5" stroke-width="2.2" stroke-linecap="round"/></svg><span>FlowBench</span></a>
+<nav><a href="/#calculators">All calculators</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › Fluid mechanics</div>
+<h1>Boundary Layer Thickness Calculator</h1>
+<p class="lead">Flat-plate boundary-layer thickness, displacement thickness, momentum thickness and local skin friction for laminar and turbulent flow.</p>
+<div class="layout">
+<div>
+<form id="calc-form" class="card calc" autocomplete="off" novalidate>
+<h2>Calculator</h2>
+<div class="row"><label for="preset-0">Fluid preset</label><select id="preset-0"><option>Choose a fluid…</option><option>Air, 15 °C, 1 atm</option><option>Air, 20 °C, 1 atm</option><option>Water, 10 °C</option><option>Water, 20 °C</option><option>Seawater, 15 °C</option></select><span></span></div><div class="row"><label for="U">Free-stream velocity U</label><input id="U" type="text" inputmode="decimal" value="10" autocomplete="off"><select id="U__u" aria-label="unit"><option selected>m/s</option><option>km/h</option><option>kt</option><option>ft/s</option><option>mph</option></select></div><div class="row"><label for="x">Distance from leading edge x</label><input id="x" type="text" inputmode="decimal" value="0.5" autocomplete="off"><select id="x__u" aria-label="unit"><option selected>m</option><option>mm</option><option>cm</option><option>ft</option><option>in</option></select></div><div class="row"><label for="rho">Density ρ</label><input id="rho" type="text" inputmode="decimal" value="1.225" autocomplete="off"><span class="unit-static">kg/m³</span></div><div class="row"><label for="mu">Dynamic viscosity μ</label><input id="mu" type="text" inputmode="decimal" value="1.789e-05" autocomplete="off"><select id="mu__u" aria-label="unit"><option selected>Pa·s</option><option>cP</option></select></div>
+<div class="results"><h3>Results</h3><div class="res key"><span>Local Reynolds number Re<sub>x</sub></span><span class="val" id="out-Re">—</span><span class="unit-static"></span></div><div class="res key"><span>Laminar thickness δ<sub>99</sub></span><span class="val" id="out-dl">—</span><select id="out-dl__u" aria-label="unit"><option>m</option><option selected>mm</option><option>µm</option></select></div><div class="res"><span>Laminar displacement thickness δ*</span><span class="val" id="out-dsl">—</span><select id="out-dsl__u" aria-label="unit"><option>m</option><option selected>mm</option><option>µm</option></select></div><div class="res"><span>Laminar momentum thickness θ</span><span class="val" id="out-thl">—</span><select id="out-thl__u" aria-label="unit"><option>m</option><option selected>mm</option><option>µm</option></select></div><div class="res"><span>Laminar local C<sub>f</sub></span><span class="val" id="out-cfl">—</span><span class="unit-static"></span></div><div class="res key"><span>Turbulent thickness δ</span><span class="val" id="out-dt">—</span><select id="out-dt__u" aria-label="unit"><option>m</option><option selected>mm</option><option>µm</option></select></div><div class="res"><span>Turbulent displacement thickness δ*</span><span class="val" id="out-dst">—</span><select id="out-dst__u" aria-label="unit"><option>m</option><option selected>mm</option><option>µm</option></select></div><div class="res"><span>Turbulent momentum thickness θ</span><span class="val" id="out-tht">—</span><select id="out-tht__u" aria-label="unit"><option>m</option><option selected>mm</option><option>µm</option></select></div><div class="res"><span>Turbulent local C<sub>f</sub></span><span class="val" id="out-cft">—</span><span class="unit-static"></span></div></div>
+<div id="calc-error" class="error" role="alert"></div>
+<div id="calc-note" class="note"></div>
+</form>
+<article class="content">
+
+<h2>Equations</h2>
+<h3>Laminar flow (Blasius solution)</h3>
+<div class="eq">δ<sub>99</sub> = 4.91 x / √Re<sub>x</sub> &nbsp;&nbsp; δ* = 1.7208 x / √Re<sub>x</sub> &nbsp;&nbsp; θ = 0.664 x / √Re<sub>x</sub> &nbsp;&nbsp; C<sub>f</sub> = 0.664 / √Re<sub>x</sub></div>
+<h3>Turbulent flow (1/7 power-law profile)</h3>
+<div class="eq">δ = 0.37 x / Re<sub>x</sub><sup>1/5</sup> &nbsp;&nbsp; δ* = δ/8 &nbsp;&nbsp; θ = 7δ/72 &nbsp;&nbsp; C<sub>f</sub> = 0.0592 Re<sub>x</sub><sup>−1/5</sup></div>
+<p>with Re<sub>x</sub> = ρ U x / μ. The turbulent relations assume turbulence from the leading edge and are typically used for 5 × 10⁵ &lt; Re<sub>x</sub> &lt; 10⁷.</p>
+<h2>Worked example</h2>
+<div class="example"><p>Air at 15 °C, U = 10 m/s, x = 0.5 m: Re<sub>x</sub> = 3.42 × 10⁵, so the layer is still laminar.</p>
+<p>Laminar: δ<sub>99</sub> = <b>4.20 mm</b>, δ* = 1.47 mm, θ = 0.567 mm, C<sub>f</sub> = 0.00113. If the flow were tripped to turbulence: δ = <b>14.5 mm</b> and C<sub>f</sub> = 0.00463, four times the laminar friction.</p></div>
+<h2>Using it for CFD meshes</h2>
+<p>The boundary-layer thickness tells you how far your prism (inflation) layers should extend. Combine it with the first cell height from the y+ calculator to choose the number of layers and the growth ratio.</p>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>What is the difference between δ, δ* and θ?</summary><p>δ is where the velocity reaches 99 % of U. δ* (displacement thickness) is how far the wall is effectively pushed into the flow. θ (momentum thickness) measures the momentum lost to friction and is directly linked to drag.</p></details>
+<details><summary>Can I use these formulas on a wing?</summary><p>Only as a first estimate. Pressure gradients thicken the boundary layer on the rear of an airfoil and thin it near the leading edge.</p></details>
+</div>
+
+</article>
+</div>
+<aside>
+<div class="card"><h2>Related calculators</h2><ul><li><a href="/y-plus-calculator/">y+ Calculator (First Cell Height)</a></li><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li><li><a href="/air-properties-calculator/">Air Properties Calculator</a></li></ul></div>
+<div class="card"><h2>All calculators</h2><ul><li><a href="/y-plus-calculator/">y+ Calculator (First Cell Height)</a></li><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li><li><a href="/turbulence-inlet-calculator/">Turbulence Inlet Calculator (k, ε, ω)</a></li><li><a href="/cfl-time-step-calculator/">CFL Number &amp; Time Step Calculator</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li><li><a href="/isentropic-flow-calculator/">Isentropic Flow Calculator</a></li><li><a href="/normal-shock-calculator/">Normal Shock Calculator</a></li><li><a href="/rotor-hover-power-calculator/">Rotor Hover Power Calculator</a></li><li><a href="/pipe-pressure-drop-calculator/">Pipe Pressure Drop Calculator</a></li><li><a href="/air-properties-calculator/">Air Properties Calculator</a></li></ul></div>
+</aside>
+</div>
+<script>window.CALC={inputs:[{"id": "U", "units": [["m/s", 1, 0], ["km/h", 0.2777777777777778, 0], ["kt", 0.514444, 0], ["ft/s", 0.3048, 0], ["mph", 0.44704, 0]]}, {"id": "x", "units": [["m", 1, 0], ["mm", 0.001, 0], ["cm", 0.01, 0], ["ft", 0.3048, 0], ["in", 0.0254, 0]]}, {"id": "rho", "units": [["kg/m³", 1, 0]]}, {"id": "mu", "units": [["Pa·s", 1, 0], ["cP", 0.001, 0]]}],outputs:[{"id": "Re"}, {"id": "dl", "units": [["m", 1, 0], ["mm", 0.001, 0], ["µm", 1e-06, 0]]}, {"id": "dsl", "units": [["m", 1, 0], ["mm", 0.001, 0], ["µm", 1e-06, 0]]}, {"id": "thl", "units": [["m", 1, 0], ["mm", 0.001, 0], ["µm", 1e-06, 0]]}, {"id": "cfl"}, {"id": "dt", "units": [["m", 1, 0], ["mm", 0.001, 0], ["µm", 1e-06, 0]]}, {"id": "dst", "units": [["m", 1, 0], ["mm", 0.001, 0], ["µm", 1e-06, 0]]}, {"id": "tht", "units": [["m", 1, 0], ["mm", 0.001, 0], ["µm", 1e-06, 0]]}, {"id": "cft"}],presets:[{"options": [["Choose a fluid…", null], ["Air, 15 °C, 1 atm", {"rho": 1.225, "mu": 1.789e-05}], ["Air, 20 °C, 1 atm", {"rho": 1.204, "mu": 1.813e-05}], ["Water, 10 °C", {"rho": 999.7, "mu": 0.001307}], ["Water, 20 °C", {"rho": 998.2, "mu": 0.001002}], ["Seawater, 15 °C", {"rho": 1025.9, "mu": 0.00122}]]}],compute:function(v){
+ if(!(v.U>0&&v.x>0&&v.rho>0&&v.mu>0))return{error:"All inputs must be positive."};
+ var Re=v.rho*v.U*v.x/v.mu,s=Math.sqrt(Re),dt=0.37*v.x/Math.pow(Re,0.2);
+ var n=Re<5e5?"Re_x < 5×10⁵: the boundary layer is most likely laminar at this point (unless it is tripped).":"Re_x > 5×10⁵: the boundary layer is most likely turbulent at this point.";
+ return{Re:Re,dl:4.91*v.x/s,dsl:1.7208*v.x/s,thl:0.664*v.x/s,cfl:0.664/s,dt:dt,dst:dt/8,tht:dt*7/72,cft:0.0592*Math.pow(Re,-0.2),note:n};}};</script>
+<script src="/assets/app.js" defer></script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="disclaimer">© 2026 FlowBench. Results are engineering estimates for preliminary design and teaching. Check them against your own references before relying on them.</div>
+<div><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/legal/">Legal notice</a></div>
+</div></footer>
+</body>
+</html>

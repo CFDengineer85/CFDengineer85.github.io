@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotor Hover Power Calculator — Momentum Theory for Helicopters and Drones</title>
+<meta name="description" content="Free hover power calculator for helicopters and drones: disk loading, induced velocity, ideal and actual power with figure of merit, tip speed and tip Mach number.">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/rotor-hover-power-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rotor Hover Power Calculator — Momentum Theory for Helicopters and Drones">
+<meta property="og:description" content="Free hover power calculator for helicopters and drones: disk loading, induced velocity, ideal and actual power with figure of merit, tip speed and tip Mach number.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/rotor-hover-power-calculator/">
+<meta property="og:site_name" content="FlowBench">
+<meta name="theme-color" content="#0f6fb5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rotor Hover Power Calculator", "url": "https://YOUR-USERNAME.github.io/rotor-hover-power-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "description": "Free hover power calculator for helicopters and drones: disk loading, induced velocity, ideal and actual power with figure of merit, tip speed and tip Mach number.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6fb5"/><path d="M5 20c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M5 13c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#9fd0f5" stroke-width="2.2" stroke-linecap="round"/></svg><span>FlowBench</span></a>
+<nav><a href="/#calculators">All calculators</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › Aerodynamics &amp; compressible flow</div>
+<h1>Rotor Hover Power Calculator</h1>
+<p class="lead">Estimate the power a helicopter or multirotor needs to hover, using actuator-disk momentum theory and a figure of merit.</p>
+<div class="layout">
+<div>
+<form id="calc-form" class="card calc" autocomplete="off" novalidate>
+<h2>Calculator</h2>
+<div class="row"><label for="preset-0">Air density preset</label><select id="preset-0"><option>Choose an altitude…</option><option>Sea level (ISA)</option><option>1 000 m (ISA)</option><option>2 000 m (ISA)</option><option>3 000 m (ISA)</option></select><span></span></div><div class="row"><label for="m">Total mass</label><input id="m" type="text" inputmode="decimal" value="1000" autocomplete="off"><select id="m__u" aria-label="unit"><option selected>kg</option><option>lb</option></select></div><div class="row"><label for="N">Number of lifting rotors<span class="hint">1 for a helicopter main rotor, 4 for a quadcopter</span></label><input id="N" type="text" inputmode="decimal" value="1" autocomplete="off"><span class="unit-static"></span></div><div class="row"><label for="Rr">Rotor radius R</label><input id="Rr" type="text" inputmode="decimal" value="5" autocomplete="off"><select id="Rr__u" aria-label="unit"><option selected>m</option><option>cm</option><option>in</option><option>ft</option></select></div><div class="row"><label for="rho">Air density ρ</label><input id="rho" type="text" inputmode="decimal" value="1.225" autocomplete="off"><span class="unit-static">kg/m³</span></div><div class="row"><label for="rpm">Rotor speed</label><input id="rpm" type="text" inputmode="decimal" value="350" autocomplete="off"><span class="unit-static">rpm</span></div><div class="row"><label for="FM">Figure of merit FM<span class="hint">0.6–0.8 for helicopters, 0.4–0.6 for small drones</span></label><input id="FM" type="text" inputmode="decimal" value="0.7" autocomplete="off"><span class="unit-static"></span></div>
+<div class="results"><h3>Results</h3><div class="res key"><span>Total hover power (estimated)</span><span class="val" id="out-P">—</span><select id="out-P__u" aria-label="unit"><option selected>kW</option><option>W</option><option>hp</option></select></div><div class="res"><span>Ideal induced power, total</span><span class="val" id="out-Pi">—</span><select id="out-Pi__u" aria-label="unit"><option selected>kW</option><option>W</option><option>hp</option></select></div><div class="res"><span>Thrust per rotor</span><span class="val" id="out-T">—</span><select id="out-T__u" aria-label="unit"><option selected>N</option><option>kgf</option></select></div><div class="res"><span>Disk loading T/A</span><span class="val" id="out-DL">—</span><select id="out-DL__u" aria-label="unit"><option selected>N/m²</option><option>kg/m²</option><option>lb/ft²</option></select></div><div class="res"><span>Induced velocity v<sub>i</sub></span><span class="val" id="out-vi">—</span><select id="out-vi__u" aria-label="unit"><option selected>m/s</option><option>km/h</option><option>kt</option><option>ft/s</option><option>mph</option></select></div><div class="res"><span>Tip speed ΩR</span><span class="val" id="out-Vt">—</span><select id="out-Vt__u" aria-label="unit"><option selected>m/s</option><option>km/h</option><option>kt</option><option>ft/s</option><option>mph</option></select></div><div class="res"><span>Tip Mach number (15 °C)</span><span class="val" id="out-Mt">—</span><span class="unit-static"></span></div><div class="res"><span>Power loading T/P</span><span class="val" id="out-PL">—</span><select id="out-PL__u" aria-label="unit"><option selected>N/kW</option><option>kg/kW</option></select></div></div>
+<div id="calc-error" class="error" role="alert"></div>
+<div id="calc-note" class="note"></div>
+</form>
+<article class="content">
+
+<h2>Momentum theory in hover</h2>
+<p>Momentum (actuator-disk) theory models the rotor as a thin disk that accelerates air downwards. It gives the minimum power needed to produce a given thrust, called the ideal induced power. Real rotors also lose power through profile drag, tip losses and non-uniform inflow; the figure of merit FM captures these losses.</p>
+<div class="eq">T = m g / N &nbsp;&nbsp;&nbsp; A = π R<sup>2</sup> &nbsp;&nbsp;&nbsp; v<sub>i</sub> = √( T / (2 ρ A) )</div>
+<div class="eq">P<sub>ideal</sub> = T v<sub>i</sub> = T<sup>3/2</sup> / √(2 ρ A) &nbsp;&nbsp;&nbsp; P ≈ P<sub>ideal</sub> / FM</div>
+<div class="eq">V<sub>tip</sub> = Ω R &nbsp;&nbsp;&nbsp; M<sub>tip</sub> = V<sub>tip</sub> / a</div>
+<h2>Worked example</h2>
+<div class="example"><p>A 1 000 kg helicopter with a 5 m radius main rotor at sea level, 350 rpm, FM = 0.7.</p>
+<p>T = 9 807 N, disk loading = 124.9 N/m² (12.7 kg/m²), v<sub>i</sub> = <b>7.14 m/s</b>, ideal power = 70.0 kW, estimated hover power = <b>100 kW</b> (134 hp). Tip speed 183 m/s, tip Mach 0.54.</p></div>
+<h2>What the numbers tell you</h2>
+<ul><li><b>Disk loading</b> drives efficiency: power grows with √(disk loading), so large rotors hover more efficiently. Helicopters typically sit at 100–500 N/m², small drones at 50–200 N/m².</li>
+<li><b>Altitude</b> increases power: at 3 000 m (ρ = 0.909 kg/m³), the same helicopter needs about 16 % more power.</li>
+<li><b>Tip Mach</b> is usually kept below 0.7 in hover to limit noise and compressibility losses.</li></ul>
+<p>Momentum theory ignores the tail rotor (about 5–10 % extra for helicopters), transmission losses and ground effect, which reduces power close to the ground.</p>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>What figure of merit should I use?</summary><p>Modern helicopter rotors reach 0.7–0.8. Small fixed-pitch propellers on drones are typically 0.4–0.6. If unsure, 0.6 gives a conservative estimate for drones.</p></details>
+<details><summary>Does the result include the motor and battery losses?</summary><p>No. It is the shaft power at the rotor. Divide by motor and controller efficiency (often 0.75–0.9 for electric drives) to estimate electrical power.</p></details>
+</div>
+
+</article>
+</div>
+<aside>
+<div class="card"><h2>Related calculators</h2><ul><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li></ul></div>
+<div class="card"><h2>All calculators</h2><ul><li><a href="/y-plus-calculator/">y+ Calculator (First Cell Height)</a></li><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li><li><a href="/turbulence-inlet-calculator/">Turbulence Inlet Calculator (k, ε, ω)</a></li><li><a href="/cfl-time-step-calculator/">CFL Number &amp; Time Step Calculator</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li><li><a href="/isentropic-flow-calculator/">Isentropic Flow Calculator</a></li><li><a href="/normal-shock-calculator/">Normal Shock Calculator</a></li><li><a href="/boundary-layer-thickness-calculator/">Boundary Layer Thickness Calculator</a></li><li><a href="/pipe-pressure-drop-calculator/">Pipe Pressure Drop Calculator</a></li><li><a href="/air-properties-calculator/">Air Properties Calculator</a></li></ul></div>
+</aside>
+</div>
+<script>window.CALC={inputs:[{"id": "m", "units": [["kg", 1, 0], ["lb", 0.45359237, 0]]}, {"id": "N", "units": [["", 1, 0]]}, {"id": "Rr", "units": [["m", 1, 0], ["cm", 0.01, 0], ["in", 0.0254, 0], ["ft", 0.3048, 0]]}, {"id": "rho", "units": [["kg/m³", 1, 0]]}, {"id": "rpm", "units": [["rpm", 1, 0]]}, {"id": "FM", "units": [["", 1, 0]]}],outputs:[{"id": "P", "units": [["kW", 1000.0, 0], ["W", 1, 0], ["hp", 745.69987, 0]]}, {"id": "Pi", "units": [["kW", 1000.0, 0], ["W", 1, 0], ["hp", 745.69987, 0]]}, {"id": "T", "units": [["N", 1, 0], ["kgf", 9.80665, 0]]}, {"id": "DL", "units": [["N/m²", 1, 0], ["kg/m²", 9.80665, 0], ["lb/ft²", 47.880259, 0]]}, {"id": "vi", "units": [["m/s", 1, 0], ["km/h", 0.2777777777777778, 0], ["kt", 0.514444, 0], ["ft/s", 0.3048, 0], ["mph", 0.44704, 0]]}, {"id": "Vt", "units": [["m/s", 1, 0], ["km/h", 0.2777777777777778, 0], ["kt", 0.514444, 0], ["ft/s", 0.3048, 0], ["mph", 0.44704, 0]]}, {"id": "Mt"}, {"id": "PL", "units": [["N/kW", 0.001, 0], ["kg/kW", 0.00980665, 0]]}],presets:[{"options": [["Choose an altitude…", null], ["Sea level (ISA)", {"rho": 1.225}], ["1 000 m (ISA)", {"rho": 1.1117}], ["2 000 m (ISA)", {"rho": 1.0066}], ["3 000 m (ISA)", {"rho": 0.9093}]]}],compute:function(v){
+ if(!(v.m>0&&v.Rr>0&&v.rho>0&&v.FM>0&&v.N>=1&&v.rpm>=0))return{error:"Mass, radius, density and figure of merit must be positive, and there must be at least one rotor."};
+ if(v.FM>1)return{error:"The figure of merit cannot exceed 1."};
+ var N=Math.round(v.N),T=v.m*9.80665/N,A=Math.PI*v.Rr*v.Rr,vi=Math.sqrt(T/(2*v.rho*A)),Pi=N*T*vi,P=Pi/v.FM,Vt=v.rpm*2*Math.PI/60*v.Rr,Mt=Vt/340.294;
+ return{P:P,Pi:Pi,T:T,DL:T/A,vi:vi,Vt:Vt,Mt:Mt,PL:N*T/P,note:Mt>0.9?"Tip Mach number above 0.9: compressibility losses and noise rise sharply.":""};}};</script>
+<script src="/assets/app.js" defer></script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="disclaimer">© 2026 FlowBench. Results are engineering estimates for preliminary design and teaching. Check them against your own references before relying on them.</div>
+<div><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/legal/">Legal notice</a></div>
+</div></footer>
+</body>
+</html>

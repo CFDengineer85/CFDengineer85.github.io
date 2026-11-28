@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFL Number and Time Step Calculator — Courant Number for CFD</title>
+<meta name="description" content="Free CFL calculator: compute the Courant number from velocity, cell size and time step, or the time step needed for a target CFL in transient CFD.">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/cfl-time-step-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CFL Number and Time Step Calculator — Courant Number for CFD">
+<meta property="og:description" content="Free CFL calculator: compute the Courant number from velocity, cell size and time step, or the time step needed for a target CFL in transient CFD.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/cfl-time-step-calculator/">
+<meta property="og:site_name" content="FlowBench">
+<meta name="theme-color" content="#0f6fb5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CFL Number & Time Step Calculator", "url": "https://YOUR-USERNAME.github.io/cfl-time-step-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "description": "Free CFL calculator: compute the Courant number from velocity, cell size and time step, or the time step needed for a target CFL in transient CFD.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6fb5"/><path d="M5 20c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M5 13c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#9fd0f5" stroke-width="2.2" stroke-linecap="round"/></svg><span>FlowBench</span></a>
+<nav><a href="/#calculators">All calculators</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › CFD setup</div>
+<h1>CFL Number &amp; Time Step Calculator</h1>
+<p class="lead">Check the Courant number of a transient simulation, or find the time step that gives the CFL you want.</p>
+<div class="layout">
+<div>
+<form id="calc-form" class="card calc" autocomplete="off" novalidate>
+<h2>Calculator</h2>
+<div class="row"><label for="U">Velocity U<span class="hint">local maximum velocity</span></label><input id="U" type="text" inputmode="decimal" value="30" autocomplete="off"><select id="U__u" aria-label="unit"><option selected>m/s</option><option>km/h</option><option>kt</option><option>ft/s</option><option>mph</option></select></div><div class="row"><label for="dx">Cell size Δx<span class="hint">smallest cell in the flow direction</span></label><input id="dx" type="text" inputmode="decimal" value="1" autocomplete="off"><select id="dx__u" aria-label="unit"><option selected>mm</option><option>m</option><option>µm</option></select></div><div class="row"><label for="dt">Time step Δt</label><input id="dt" type="text" inputmode="decimal" value="0.1" autocomplete="off"><select id="dt__u" aria-label="unit"><option selected>ms</option><option>s</option><option>µs</option></select></div><div class="row"><label for="C">Target CFL</label><input id="C" type="text" inputmode="decimal" value="1" autocomplete="off"><span class="unit-static"></span></div>
+<div class="results"><h3>Results</h3><div class="res key"><span>Courant number for this Δt</span><span class="val" id="out-cfl">—</span><span class="unit-static"></span></div><div class="res key"><span>Time step for the target CFL</span><span class="val" id="out-dtt">—</span><select id="out-dtt__u" aria-label="unit"><option>ms</option><option>s</option><option selected>µs</option></select></div><div class="res"><span>Time steps per second of flow time</span><span class="val" id="out-f">—</span><span class="unit-static"></span></div></div>
+<div id="calc-error" class="error" role="alert"></div>
+<div id="calc-note" class="note"></div>
+</form>
+<article class="content">
+
+<h2>Definition</h2>
+<p>The Courant–Friedrichs–Lewy (CFL) number is the number of cells a fluid particle crosses in one time step. It controls the stability of explicit schemes and the accuracy of transient simulations.</p>
+<div class="eq">CFL = U Δt / Δx &nbsp;&nbsp;&nbsp;⇔&nbsp;&nbsp;&nbsp; Δt = CFL · Δx / U</div>
+<h2>Recommended values</h2>
+<table><tr><th>Simulation type</th><th>Typical CFL</th></tr>
+<tr><td>Explicit compressible solvers</td><td>≤ 1 (often 0.5–0.9)</td></tr>
+<tr><td>LES and DES (resolve turbulent structures)</td><td>≈ 1 or below in the region of interest</td></tr>
+<tr><td>Implicit URANS</td><td>1–10, depending on accuracy needs</td></tr>
+<tr><td>VOF free-surface flows</td><td>≤ 0.25–0.5 near the interface</td></tr></table>
+<p>For compressible flows with acoustic waves, use U + a (velocity plus speed of sound) instead of U.</p>
+<h2>Worked example</h2>
+<div class="example"><p>U = 30 m/s, smallest cell Δx = 1 mm, Δt = 0.1 ms → CFL = 30 × 10⁻⁴ / 10⁻³ = <b>3.0</b>.</p>
+<p>For CFL = 1: Δt = 1 × 10⁻³ / 30 = <b>33.3 µs</b>, i.e. 30 000 time steps per second of flow time.</p></div>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Which velocity and cell size should I use?</summary><p>Use the highest local velocity and the smallest cell where it occurs, often near walls, shear layers or in wakes. Most solvers report the maximum CFL during the run: check it after a few time steps.</p></details>
+<details><summary>How many time steps per period do I need for vortex shedding?</summary><p>A common rule is 50–100 time steps per shedding period, in addition to the CFL criterion.</p></details>
+</div>
+
+</article>
+</div>
+<aside>
+<div class="card"><h2>Related calculators</h2><ul><li><a href="/turbulence-inlet-calculator/">Turbulence Inlet Calculator (k, ε, ω)</a></li><li><a href="/y-plus-calculator/">y+ Calculator (First Cell Height)</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li></ul></div>
+<div class="card"><h2>All calculators</h2><ul><li><a href="/y-plus-calculator/">y+ Calculator (First Cell Height)</a></li><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li><li><a href="/turbulence-inlet-calculator/">Turbulence Inlet Calculator (k, ε, ω)</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li><li><a href="/isentropic-flow-calculator/">Isentropic Flow Calculator</a></li><li><a href="/normal-shock-calculator/">Normal Shock Calculator</a></li><li><a href="/rotor-hover-power-calculator/">Rotor Hover Power Calculator</a></li><li><a href="/boundary-layer-thickness-calculator/">Boundary Layer Thickness Calculator</a></li><li><a href="/pipe-pressure-drop-calculator/">Pipe Pressure Drop Calculator</a></li><li><a href="/air-properties-calculator/">Air Properties Calculator</a></li></ul></div>
+</aside>
+</div>
+<script>window.CALC={inputs:[{"id": "U", "units": [["m/s", 1, 0], ["km/h", 0.2777777777777778, 0], ["kt", 0.514444, 0], ["ft/s", 0.3048, 0], ["mph", 0.44704, 0]]}, {"id": "dx", "units": [["mm", 0.001, 0], ["m", 1, 0], ["µm", 1e-06, 0]]}, {"id": "dt", "units": [["ms", 0.001, 0], ["s", 1, 0], ["µs", 1e-06, 0]]}, {"id": "C", "units": [["", 1, 0]]}],outputs:[{"id": "cfl"}, {"id": "dtt", "units": [["ms", 0.001, 0], ["s", 1, 0], ["µs", 1e-06, 0]]}, {"id": "f"}],presets:[],compute:function(v){
+ if(!(v.U>0&&v.dx>0&&v.dt>0&&v.C>0))return{error:"All inputs must be positive."};
+ var c=v.U*v.dt/v.dx,dtt=v.C*v.dx/v.U;
+ return{cfl:c,dtt:dtt,f:1/dtt,note:c>1?"CFL > 1: fine for implicit solvers, but explicit schemes and LES usually need CFL ≤ 1.":""};}};</script>
+<script src="/assets/app.js" defer></script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="disclaimer">© 2026 FlowBench. Results are engineering estimates for preliminary design and teaching. Check them against your own references before relying on them.</div>
+<div><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/legal/">Legal notice</a></div>
+</div></footer>
+</body>
+</html>

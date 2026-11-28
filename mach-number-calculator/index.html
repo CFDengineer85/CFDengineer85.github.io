@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mach Number and Speed of Sound Calculator</title>
+<meta name="description" content="Free Mach number calculator: speed of sound from temperature for air, helium, CO2 and other gases, and Mach number for a given velocity.">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/mach-number-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mach Number and Speed of Sound Calculator">
+<meta property="og:description" content="Free Mach number calculator: speed of sound from temperature for air, helium, CO2 and other gases, and Mach number for a given velocity.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/mach-number-calculator/">
+<meta property="og:site_name" content="FlowBench">
+<meta name="theme-color" content="#0f6fb5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mach Number & Speed of Sound Calculator", "url": "https://YOUR-USERNAME.github.io/mach-number-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "description": "Free Mach number calculator: speed of sound from temperature for air, helium, CO2 and other gases, and Mach number for a given velocity.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6fb5"/><path d="M5 20c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M5 13c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#9fd0f5" stroke-width="2.2" stroke-linecap="round"/></svg><span>FlowBench</span></a>
+<nav><a href="/#calculators">All calculators</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › Aerodynamics &amp; compressible flow</div>
+<h1>Mach Number &amp; Speed of Sound Calculator</h1>
+<p class="lead">Find the speed of sound at a given temperature and the Mach number of your flow.</p>
+<div class="layout">
+<div>
+<form id="calc-form" class="card calc" autocomplete="off" novalidate>
+<h2>Calculator</h2>
+<div class="row"><label for="preset-0">Gas preset</label><select id="preset-0"><option>Choose a gas…</option><option>Air</option><option>Helium</option><option>Hydrogen</option><option>Carbon dioxide</option><option>Nitrogen</option></select><span></span></div><div class="row"><label for="T">Static temperature T</label><input id="T" type="text" inputmode="decimal" value="15" autocomplete="off"><select id="T__u" aria-label="unit"><option selected>°C</option><option>K</option><option>°F</option></select></div><div class="row"><label for="V">Flow speed V</label><input id="V" type="text" inputmode="decimal" value="250" autocomplete="off"><select id="V__u" aria-label="unit"><option selected>m/s</option><option>km/h</option><option>kt</option><option>ft/s</option><option>mph</option></select></div><div class="row"><label for="g">Heat capacity ratio γ</label><input id="g" type="text" inputmode="decimal" value="1.4" autocomplete="off"><span class="unit-static"></span></div><div class="row"><label for="R">Specific gas constant R</label><input id="R" type="text" inputmode="decimal" value="287.05" autocomplete="off"><span class="unit-static">J/(kg·K)</span></div>
+<div class="results"><h3>Results</h3><div class="res key"><span>Speed of sound a</span><span class="val" id="out-a">—</span><select id="out-a__u" aria-label="unit"><option selected>m/s</option><option>km/h</option><option>kt</option><option>ft/s</option><option>mph</option></select></div><div class="res key"><span>Mach number M</span><span class="val" id="out-M">—</span><span class="unit-static"></span></div></div>
+<div id="calc-error" class="error" role="alert"></div>
+<div id="calc-note" class="note"></div>
+</form>
+<article class="content">
+
+<h2>Equations</h2>
+<div class="eq">a = √(γ R T) &nbsp;&nbsp;&nbsp; M = V / a</div>
+<p>T is the static temperature in kelvin, γ the ratio of specific heats and R the specific gas constant (R = R<sub>u</sub>/M<sub>molar</sub>, with R<sub>u</sub> = 8.314 J/(mol·K)). The speed of sound in an ideal gas depends only on temperature, not on pressure.</p>
+<h2>Gas properties</h2>
+<table><tr><th>Gas</th><th>γ</th><th>R (J/(kg·K))</th><th>a at 15 °C</th></tr>
+<tr><td>Air</td><td>1.400</td><td>287.05</td><td>340 m/s</td></tr>
+<tr><td>Nitrogen</td><td>1.400</td><td>296.8</td><td>346 m/s</td></tr>
+<tr><td>Carbon dioxide</td><td>1.289</td><td>188.9</td><td>264 m/s</td></tr>
+<tr><td>Helium</td><td>1.667</td><td>2077</td><td>999 m/s</td></tr>
+<tr><td>Hydrogen</td><td>1.405</td><td>4124</td><td>1 293 m/s</td></tr></table>
+<h2>Worked example</h2>
+<div class="example"><p>An aircraft at 250 m/s in air at 15 °C: a = √(1.4 × 287.05 × 288.15) = <b>340.3 m/s</b>, so M = 250 / 340.3 = <b>0.735</b>.</p>
+<p>At 10 000 m in the standard atmosphere (−49.9 °C), a drops to 299.5 m/s and the same speed gives M = 0.83.</p></div>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Should I use static or total temperature?</summary><p>Always the static temperature, the one measured moving with the flow. If you only know the total temperature, use the isentropic flow calculator to convert.</p></details>
+<details><summary>From which Mach number must I use a compressible solver?</summary><p>Above about M = 0.3, density varies by more than 5 % and an incompressible assumption starts to introduce noticeable errors.</p></details>
+</div>
+
+</article>
+</div>
+<aside>
+<div class="card"><h2>Related calculators</h2><ul><li><a href="/isentropic-flow-calculator/">Isentropic Flow Calculator</a></li><li><a href="/normal-shock-calculator/">Normal Shock Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li></ul></div>
+<div class="card"><h2>All calculators</h2><ul><li><a href="/y-plus-calculator/">y+ Calculator (First Cell Height)</a></li><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li><li><a href="/turbulence-inlet-calculator/">Turbulence Inlet Calculator (k, ε, ω)</a></li><li><a href="/cfl-time-step-calculator/">CFL Number &amp; Time Step Calculator</a></li><li><a href="/isentropic-flow-calculator/">Isentropic Flow Calculator</a></li><li><a href="/normal-shock-calculator/">Normal Shock Calculator</a></li><li><a href="/rotor-hover-power-calculator/">Rotor Hover Power Calculator</a></li><li><a href="/boundary-layer-thickness-calculator/">Boundary Layer Thickness Calculator</a></li><li><a href="/pipe-pressure-drop-calculator/">Pipe Pressure Drop Calculator</a></li><li><a href="/air-properties-calculator/">Air Properties Calculator</a></li></ul></div>
+</aside>
+</div>
+<script>window.CALC={inputs:[{"id": "T", "units": [["°C", 1, 273.15], ["K", 1, 0], ["°F", 0.5555555555555556, 255.3722222]]}, {"id": "V", "units": [["m/s", 1, 0], ["km/h", 0.2777777777777778, 0], ["kt", 0.514444, 0], ["ft/s", 0.3048, 0], ["mph", 0.44704, 0]]}, {"id": "g", "units": [["", 1, 0]]}, {"id": "R", "units": [["J/(kg·K)", 1, 0]]}],outputs:[{"id": "a", "units": [["m/s", 1, 0], ["km/h", 0.2777777777777778, 0], ["kt", 0.514444, 0], ["ft/s", 0.3048, 0], ["mph", 0.44704, 0]]}, {"id": "M"}],presets:[{"options": [["Choose a gas…", null], ["Air", {"g": 1.4, "R": 287.05}], ["Helium", {"g": 1.667, "R": 2077.1}], ["Hydrogen", {"g": 1.405, "R": 4124.2}], ["Carbon dioxide", {"g": 1.289, "R": 188.92}], ["Nitrogen", {"g": 1.4, "R": 296.8}]]}],compute:function(v){
+ if(!(v.T>0))return{error:"Temperature must be above absolute zero."};
+ if(!(v.g>1&&v.R>0))return{error:"γ must be greater than 1 and R positive."};
+ if(v.V<0)return{error:"Speed must be positive."};
+ var a=Math.sqrt(v.g*v.R*v.T),M=v.V/a,n;
+ if(M<0.3)n="Subsonic, M < 0.3: compressibility effects are small (density changes under 5 %).";
+ else if(M<0.8)n="Subsonic compressible flow.";
+ else if(M<1.2)n="Transonic regime: local shocks are likely.";
+ else if(M<5)n="Supersonic flow.";
+ else n="Hypersonic flow (M > 5): real-gas effects may matter.";
+ return{a:a,M:M,note:n};}};</script>
+<script src="/assets/app.js" defer></script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="disclaimer">© 2026 FlowBench. Results are engineering estimates for preliminary design and teaching. Check them against your own references before relying on them.</div>
+<div><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/legal/">Legal notice</a></div>
+</div></footer>
+</body>
+</html>

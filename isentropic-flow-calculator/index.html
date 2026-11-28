@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isentropic Flow Calculator — Stagnation Ratios and Area Ratio</title>
+<meta name="description" content="Free isentropic flow calculator: temperature, pressure and density ratios, area ratio A/A*, Mach angle and Prandtl-Meyer angle from Mach number and gamma.">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/isentropic-flow-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Isentropic Flow Calculator — Stagnation Ratios and Area Ratio">
+<meta property="og:description" content="Free isentropic flow calculator: temperature, pressure and density ratios, area ratio A/A*, Mach angle and Prandtl-Meyer angle from Mach number and gamma.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/isentropic-flow-calculator/">
+<meta property="og:site_name" content="FlowBench">
+<meta name="theme-color" content="#0f6fb5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Isentropic Flow Calculator", "url": "https://YOUR-USERNAME.github.io/isentropic-flow-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "description": "Free isentropic flow calculator: temperature, pressure and density ratios, area ratio A/A*, Mach angle and Prandtl-Meyer angle from Mach number and gamma.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6fb5"/><path d="M5 20c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M5 13c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#9fd0f5" stroke-width="2.2" stroke-linecap="round"/></svg><span>FlowBench</span></a>
+<nav><a href="/#calculators">All calculators</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › Aerodynamics &amp; compressible flow</div>
+<h1>Isentropic Flow Calculator</h1>
+<p class="lead">Isentropic relations for a calorically perfect gas: static-to-total ratios, nozzle area ratio and supersonic angles.</p>
+<div class="layout">
+<div>
+<form id="calc-form" class="card calc" autocomplete="off" novalidate>
+<h2>Calculator</h2>
+<div class="row"><label for="M">Mach number M</label><input id="M" type="text" inputmode="decimal" value="2" autocomplete="off"><span class="unit-static"></span></div><div class="row"><label for="g">Heat capacity ratio γ</label><input id="g" type="text" inputmode="decimal" value="1.4" autocomplete="off"><span class="unit-static"></span></div>
+<div class="results"><h3>Results</h3><div class="res key"><span>T / T₀</span><span class="val" id="out-T">—</span><span class="unit-static"></span></div><div class="res key"><span>p / p₀</span><span class="val" id="out-p">—</span><span class="unit-static"></span></div><div class="res"><span>ρ / ρ₀</span><span class="val" id="out-rho">—</span><span class="unit-static"></span></div><div class="res key"><span>A / A*</span><span class="val" id="out-A">—</span><span class="unit-static"></span></div><div class="res"><span>q / p = γM²/2</span><span class="val" id="out-q">—</span><span class="unit-static"></span></div><div class="res"><span>Mach angle μ</span><span class="val" id="out-mu">—</span><span class="unit-static">°</span></div><div class="res"><span>Prandtl–Meyer angle ν</span><span class="val" id="out-pm">—</span><span class="unit-static">°</span></div></div>
+<div id="calc-error" class="error" role="alert"></div>
+<div id="calc-note" class="note"></div>
+</form>
+<article class="content">
+
+<h2>Equations</h2>
+<p>For the steady, adiabatic and reversible flow of a calorically perfect gas:</p>
+<div class="eq">T/T₀ = [1 + (γ−1)/2 · M<sup>2</sup>]<sup>−1</sup></div>
+<div class="eq">p/p₀ = (T/T₀)<sup>γ/(γ−1)</sup> &nbsp;&nbsp;&nbsp; ρ/ρ₀ = (T/T₀)<sup>1/(γ−1)</sup></div>
+<div class="eq">A/A* = (1/M) · { [2/(γ+1)] · [1 + (γ−1)/2 · M<sup>2</sup>] }<sup>(γ+1)/(2(γ−1))</sup></div>
+<div class="eq">μ = arcsin(1/M) <span class="lbl">Mach angle</span></div>
+<div class="eq">ν(M) = √[(γ+1)/(γ−1)] · arctan √[(γ−1)(M<sup>2</sup>−1)/(γ+1)] − arctan √(M<sup>2</sup>−1) <span class="lbl">Prandtl–Meyer</span></div>
+<p>The subscript 0 denotes stagnation (total) conditions and A* is the sonic throat area.</p>
+<h2>Worked example</h2>
+<div class="example"><p>M = 2 in air (γ = 1.4): T/T₀ = <b>0.5556</b>, p/p₀ = <b>0.1278</b>, ρ/ρ₀ = 0.2300, A/A* = <b>1.6875</b>, μ = 30.0°, ν = 26.38°.</p>
+<p>So a nozzle exit 1.69 times larger than its throat gives Mach 2, and a reservoir at 10 bar produces 1.28 bar static pressure at the exit.</p></div>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Why does one area ratio give two Mach numbers?</summary><p>Every A/A* &gt; 1 has a subsonic and a supersonic solution. Which one occurs depends on the back pressure: a converging-diverging nozzle reaches the supersonic branch only if the pressure ratio is high enough.</p></details>
+<details><summary>Is the flow still isentropic through a shock?</summary><p>No. Across a shock, total pressure drops and entropy rises. Use the normal shock calculator there, then the isentropic relations again downstream.</p></details>
+</div>
+
+</article>
+</div>
+<aside>
+<div class="card"><h2>Related calculators</h2><ul><li><a href="/normal-shock-calculator/">Normal Shock Calculator</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li></ul></div>
+<div class="card"><h2>All calculators</h2><ul><li><a href="/y-plus-calculator/">y+ Calculator (First Cell Height)</a></li><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li><li><a href="/turbulence-inlet-calculator/">Turbulence Inlet Calculator (k, ε, ω)</a></li><li><a href="/cfl-time-step-calculator/">CFL Number &amp; Time Step Calculator</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li><li><a href="/normal-shock-calculator/">Normal Shock Calculator</a></li><li><a href="/rotor-hover-power-calculator/">Rotor Hover Power Calculator</a></li><li><a href="/boundary-layer-thickness-calculator/">Boundary Layer Thickness Calculator</a></li><li><a href="/pipe-pressure-drop-calculator/">Pipe Pressure Drop Calculator</a></li><li><a href="/air-properties-calculator/">Air Properties Calculator</a></li></ul></div>
+</aside>
+</div>
+<script>window.CALC={inputs:[{"id": "M", "units": [["", 1, 0]]}, {"id": "g", "units": [["", 1, 0]]}],outputs:[{"id": "T"}, {"id": "p"}, {"id": "rho"}, {"id": "A"}, {"id": "q"}, {"id": "mu", "units": [["°", 1, 0]]}, {"id": "pm", "units": [["°", 1, 0]]}],presets:[],compute:function(v){
+ var M=v.M,g=v.g;
+ if(!(M>0))return{error:"Mach number must be positive."};
+ if(!(g>1))return{error:"γ must be greater than 1."};
+ var t=1/(1+(g-1)/2*M*M),p=Math.pow(t,g/(g-1)),r=Math.pow(t,1/(g-1)),A=(1/M)*Math.pow((2/(g+1))*(1+(g-1)/2*M*M),(g+1)/(2*(g-1)));
+ var mu=NaN,pm=NaN,d=180/Math.PI;
+ if(M>1){mu=Math.asin(1/M)*d;pm=(Math.sqrt((g+1)/(g-1))*Math.atan(Math.sqrt((g-1)/(g+1)*(M*M-1)))-Math.atan(Math.sqrt(M*M-1)))*d;}
+ return{T:t,p:p,rho:r,A:A,q:g*M*M/2,mu:mu,pm:pm,note:M<=1?"Mach and Prandtl–Meyer angles are defined for supersonic flow only (M > 1).":""};}};</script>
+<script src="/assets/app.js" defer></script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="disclaimer">© 2026 FlowBench. Results are engineering estimates for preliminary design and teaching. Check them against your own references before relying on them.</div>
+<div><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/legal/">Legal notice</a></div>
+</div></footer>
+</body>
+</html>

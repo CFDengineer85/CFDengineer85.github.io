@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipe Pressure Drop Calculator — Darcy-Weisbach and Colebrook</title>
+<meta name="description" content="Free pipe pressure drop calculator: Darcy-Weisbach equation with Colebrook friction factor, head loss, Reynolds number and flow rate. Roughness presets included.">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/pipe-pressure-drop-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pipe Pressure Drop Calculator — Darcy-Weisbach and Colebrook">
+<meta property="og:description" content="Free pipe pressure drop calculator: Darcy-Weisbach equation with Colebrook friction factor, head loss, Reynolds number and flow rate. Roughness presets included.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/pipe-pressure-drop-calculator/">
+<meta property="og:site_name" content="FlowBench">
+<meta name="theme-color" content="#0f6fb5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pipe Pressure Drop Calculator", "url": "https://YOUR-USERNAME.github.io/pipe-pressure-drop-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "description": "Free pipe pressure drop calculator: Darcy-Weisbach equation with Colebrook friction factor, head loss, Reynolds number and flow rate. Roughness presets included.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f6fb5"/><path d="M5 20c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M5 13c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#9fd0f5" stroke-width="2.2" stroke-linecap="round"/></svg><span>FlowBench</span></a>
+<nav><a href="/#calculators">All calculators</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › Fluid mechanics</div>
+<h1>Pipe Pressure Drop Calculator</h1>
+<p class="lead">Pressure drop and head loss in a straight circular pipe, using the Darcy–Weisbach equation and the Colebrook–White friction factor.</p>
+<div class="layout">
+<div>
+<form id="calc-form" class="card calc" autocomplete="off" novalidate>
+<h2>Calculator</h2>
+<div class="row"><label for="preset-0">Fluid preset</label><select id="preset-0"><option>Choose a fluid…</option><option>Air, 15 °C, 1 atm</option><option>Air, 20 °C, 1 atm</option><option>Water, 10 °C</option><option>Water, 20 °C</option><option>Seawater, 15 °C</option></select><span></span></div><div class="row"><label for="preset-1">Pipe material</label><select id="preset-1"><option>Choose a material…</option><option>Drawn tubing, PVC, glass (0.0015 mm)</option><option>Commercial steel (0.045 mm)</option><option>Galvanised iron (0.15 mm)</option><option>Cast iron (0.26 mm)</option><option>Concrete (≈1 mm)</option></select><span></span></div><div class="row"><label for="V">Mean velocity V</label><input id="V" type="text" inputmode="decimal" value="2" autocomplete="off"><select id="V__u" aria-label="unit"><option selected>m/s</option><option>km/h</option><option>kt</option><option>ft/s</option><option>mph</option></select></div><div class="row"><label for="D">Inner diameter D</label><input id="D" type="text" inputmode="decimal" value="50" autocomplete="off"><select id="D__u" aria-label="unit"><option selected>mm</option><option>m</option><option>in</option></select></div><div class="row"><label for="L">Pipe length L</label><input id="L" type="text" inputmode="decimal" value="20" autocomplete="off"><select id="L__u" aria-label="unit"><option selected>m</option><option>ft</option></select></div><div class="row"><label for="eps">Wall roughness ε</label><input id="eps" type="text" inputmode="decimal" value="0.045" autocomplete="off"><select id="eps__u" aria-label="unit"><option selected>mm</option><option>µm</option><option>m</option></select></div><div class="row"><label for="rho">Density ρ</label><input id="rho" type="text" inputmode="decimal" value="998.2" autocomplete="off"><span class="unit-static">kg/m³</span></div><div class="row"><label for="mu">Dynamic viscosity μ</label><input id="mu" type="text" inputmode="decimal" value="0.001002" autocomplete="off"><select id="mu__u" aria-label="unit"><option selected>Pa·s</option><option>cP</option></select></div>
+<div class="results"><h3>Results</h3><div class="res key"><span>Pressure drop Δp</span><span class="val" id="out-dp">—</span><select id="out-dp__u" aria-label="unit"><option selected>kPa</option><option>Pa</option><option>bar</option><option>psi</option></select></div><div class="res"><span>Head loss h<sub>f</sub></span><span class="val" id="out-h">—</span><select id="out-h__u" aria-label="unit"><option selected>m</option><option>ft</option></select></div><div class="res"><span>Darcy friction factor f</span><span class="val" id="out-f">—</span><span class="unit-static"></span></div><div class="res"><span>Reynolds number Re</span><span class="val" id="out-Re">—</span><span class="unit-static"></span></div><div class="res"><span>Flow rate Q</span><span class="val" id="out-Q">—</span><select id="out-Q__u" aria-label="unit"><option selected>L/s</option><option>m³/s</option><option>m³/h</option></select></div></div>
+<div id="calc-error" class="error" role="alert"></div>
+<div id="calc-note" class="note"></div>
+</form>
+<article class="content">
+
+<h2>Equations</h2>
+<div class="eq">Δp = f · (L/D) · ρ V<sup>2</sup> / 2 &nbsp;&nbsp;&nbsp; h<sub>f</sub> = Δp / (ρ g) <span class="lbl">Darcy–Weisbach</span></div>
+<div class="eq">1/√f = −2 log<sub>10</sub>[ ε/(3.7 D) + 2.51/(Re √f) ] <span class="lbl">Colebrook–White, turbulent</span></div>
+<div class="eq">f = 64 / Re <span class="lbl">laminar, Re &lt; 2300</span></div>
+<p>The Colebrook equation is implicit, so it is solved iteratively, starting from the explicit Haaland approximation. This is the equation behind the Moody chart.</p>
+<h2>Typical roughness values</h2>
+<table><tr><th>Material</th><th>ε (mm)</th></tr>
+<tr><td>Drawn tubing, PVC, glass</td><td>0.0015</td></tr><tr><td>Commercial steel</td><td>0.045</td></tr>
+<tr><td>Galvanised iron</td><td>0.15</td></tr><tr><td>Cast iron</td><td>0.26</td></tr><tr><td>Concrete</td><td>0.3–3</td></tr></table>
+<h2>Worked example</h2>
+<div class="example"><p>Water at 20 °C, V = 2 m/s in a 50 mm commercial steel pipe (ε = 0.045 mm), 20 m long.</p>
+<p>Re = 99 600 (turbulent), f = <b>0.0218</b>, Δp = <b>17.4 kPa</b>, head loss = 1.78 m, flow rate = 3.93 L/s.</p></div>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Does this include bends, valves and fittings?</summary><p>No, only the straight pipe. Add minor losses as Δp = K ρV²/2 for each fitting (K ≈ 0.3 for a long-radius 90° bend, 0.2 for an open gate valve, 1.0 for a pipe exit).</p></details>
+<details><summary>Fanning or Darcy friction factor?</summary><p>This calculator gives the Darcy factor. The Fanning factor is four times smaller.</p></details>
+<details><summary>How do I handle a non-circular duct?</summary><p>Use the hydraulic diameter D<sub>h</sub> = 4A/P (area over wetted perimeter) for turbulent flow.</p></details>
+</div>
+
+</article>
+</div>
+<aside>
+<div class="card"><h2>Related calculators</h2><ul><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li><li><a href="/boundary-layer-thickness-calculator/">Boundary Layer Thickness Calculator</a></li><li><a href="/air-properties-calculator/">Air Properties Calculator</a></li></ul></div>
+<div class="card"><h2>All calculators</h2><ul><li><a href="/y-plus-calculator/">y+ Calculator (First Cell Height)</a></li><li><a href="/reynolds-number-calculator/">Reynolds Number Calculator</a></li><li><a href="/standard-atmosphere-calculator/">Standard Atmosphere Calculator (ISA)</a></li><li><a href="/turbulence-inlet-calculator/">Turbulence Inlet Calculator (k, ε, ω)</a></li><li><a href="/cfl-time-step-calculator/">CFL Number &amp; Time Step Calculator</a></li><li><a href="/mach-number-calculator/">Mach Number &amp; Speed of Sound Calculator</a></li><li><a href="/isentropic-flow-calculator/">Isentropic Flow Calculator</a></li><li><a href="/normal-shock-calculator/">Normal Shock Calculator</a></li><li><a href="/rotor-hover-power-calculator/">Rotor Hover Power Calculator</a></li><li><a href="/boundary-layer-thickness-calculator/">Boundary Layer Thickness Calculator</a></li><li><a href="/air-properties-calculator/">Air Properties Calculator</a></li></ul></div>
+</aside>
+</div>
+<script>window.CALC={inputs:[{"id": "V", "units": [["m/s", 1, 0], ["km/h", 0.2777777777777778, 0], ["kt", 0.514444, 0], ["ft/s", 0.3048, 0], ["mph", 0.44704, 0]]}, {"id": "D", "units": [["mm", 0.001, 0], ["m", 1, 0], ["in", 0.0254, 0]]}, {"id": "L", "units": [["m", 1, 0], ["ft", 0.3048, 0]]}, {"id": "eps", "units": [["mm", 0.001, 0], ["µm", 1e-06, 0], ["m", 1, 0]]}, {"id": "rho", "units": [["kg/m³", 1, 0]]}, {"id": "mu", "units": [["Pa·s", 1, 0], ["cP", 0.001, 0]]}],outputs:[{"id": "dp", "units": [["kPa", 1000.0, 0], ["Pa", 1, 0], ["bar", 100000.0, 0], ["psi", 6894.757, 0]]}, {"id": "h", "units": [["m", 1, 0], ["ft", 0.3048, 0]]}, {"id": "f"}, {"id": "Re"}, {"id": "Q", "units": [["L/s", 0.001, 0], ["m³/s", 1, 0], ["m³/h", 0.0002777777777777778, 0]]}],presets:[{"options": [["Choose a fluid…", null], ["Air, 15 °C, 1 atm", {"rho": 1.225, "mu": 1.789e-05}], ["Air, 20 °C, 1 atm", {"rho": 1.204, "mu": 1.813e-05}], ["Water, 10 °C", {"rho": 999.7, "mu": 0.001307}], ["Water, 20 °C", {"rho": 998.2, "mu": 0.001002}], ["Seawater, 15 °C", {"rho": 1025.9, "mu": 0.00122}]]}, {"options": [["Choose a material…", null], ["Drawn tubing, PVC, glass (0.0015 mm)", {"eps": 1.5e-06}], ["Commercial steel (0.045 mm)", {"eps": 4.5e-05}], ["Galvanised iron (0.15 mm)", {"eps": 0.00015}], ["Cast iron (0.26 mm)", {"eps": 0.00026}], ["Concrete (≈1 mm)", {"eps": 0.001}]]}],compute:function(v){
+ if(!(v.V>0&&v.D>0&&v.L>0&&v.rho>0&&v.mu>0&&v.eps>=0))return{error:"Inputs must be positive (roughness may be zero)."};
+ var Re=v.rho*v.V*v.D/v.mu,f,n="";
+ if(Re<2300){f=64/Re;n="Laminar flow (Re < 2300): f = 64/Re, roughness has no effect.";}
+ else{f=Math.pow(-1.8*Math.log10(Math.pow(v.eps/v.D/3.7,1.11)+6.9/Re),-2);
+  for(var i=0;i<60;i++)f=Math.pow(-2*Math.log10(v.eps/(3.7*v.D)+2.51/(Re*Math.sqrt(f))),-2);
+  if(Re<4000)n="Transitional flow (2300 < Re < 4000): the friction factor is uncertain.";}
+ var dp=f*v.L/v.D*v.rho*v.V*v.V/2;
+ return{dp:dp,h:dp/(v.rho*9.80665),f:f,Re:Re,Q:v.V*Math.PI*v.D*v.D/4,note:n};}};</script>
+<script src="/assets/app.js" defer></script>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="disclaimer">© 2026 FlowBench. Results are engineering estimates for preliminary design and teaching. Check them against your own references before relying on them.</div>
+<div><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/legal/">Legal notice</a></div>
+</div></footer>
+</body>
+</html>
